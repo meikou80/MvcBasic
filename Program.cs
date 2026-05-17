@@ -1,9 +1,21 @@
+using Microsoft.EntityFrameworkCore;
+using MvcBasic.Models;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddDbContext<MvcBasicContext>(options =>
+    options.UseSqlite(builder.Configuration.GetConnectionString("MvcBasicContext")));
 
 var app = builder.Build();
+
+if (app.Environment.IsDevelopment())
+{
+    using var scope = app.Services.CreateScope();
+    var context = scope.ServiceProvider.GetRequiredService<MvcBasicContext>();
+    MvcBasicInitializer.Initialize(context);
+}
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

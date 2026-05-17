@@ -44,6 +44,8 @@ TestResults/
 ## Local development settings
 appsettings.Local.json
 appsettings.*.Local.json
+MvcBasic.db
+MvcBasic.db-*
 
 ## User secrets
 secrets.json
