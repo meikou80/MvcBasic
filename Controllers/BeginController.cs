@@ -6,7 +6,7 @@ namespace MvcBasic.Controllers
     {
         public IActionResult Index()
         {
-            return Content('こんにちは、世界！');
+            return Content("こんにちは、世界！");
         }
     }
 }
